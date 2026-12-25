@@ -18,6 +18,8 @@ services:
         value: none
       - key: CORS_ORIGINS
         value: https://cloudguard-fg14196vw-campus-connect25.vercel.app
+      - key: CORS_ORIGIN_REGEX
+        value: ^https://cloudguard(-[a-z0-9-]+)?\.vercel\.app$
       - key: JWT_SECRET_KEY
         generateValue: true
       - key: CREDENTIALS_ENCRYPTION_KEY

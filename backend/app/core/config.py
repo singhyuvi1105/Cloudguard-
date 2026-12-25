@@ -23,6 +23,7 @@ class Settings(BaseSettings):
     LOG_LEVEL: str = "INFO"
     API_V1_PREFIX: str = "/api/v1"
     CORS_ORIGINS: str = "http://localhost:3000,http://127.0.0.1:3000"
+    CORS_ORIGIN_REGEX: str | None = None
 
     # Security — required in non-development environments via environment variables
     JWT_SECRET_KEY: str = ""
