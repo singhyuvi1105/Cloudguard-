@@ -1,0 +1,5 @@
+usage_date,provider,account_id,service_name,service_category,region,resource_id,usage_type,charge_category,usage_quantity,usage_unit,billed_cost,effective_cost,currency,team,project,environment
+not-a-date,aws,111122223333,Amazon EC2,compute,us-east-1,i-bad01,BoxUsage:t3.micro,usage,24,Hrs,1.00,1.00,USD,Backend,Core API,dev
+2026-11-03,oracle,999,Unknown Compute,compute,mars-1,res-bad02,BoxUsage,usage,10,Hrs,12.50,12.50,USD,Backend,Core API,dev
+2026-11-03,aws,111122223333,Amazon S3,storage,us-east-1,bucket-bad03,Storage,usage,100,GB,NOT_A_NUMBER,5.00,USD,Data/ML,Lake,prod
+2026-11-03,aws,111122223333,=SUM(1+1),compute,us-east-1,i-inj04,BoxUsage:m5.large,usage,10,Hrs,10.00,10.00,USD,=HYPERLINK("http://evil"),Injection Test,dev

@@ -1,0 +1,16 @@
+name: Docker Build Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  build-images:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build backend image
+        run: docker build -f infra/docker/backend.Dockerfile -t cloudguard-backend:ci backend
+      - name: Build frontend image
+        run: docker build -f infra/docker/frontend.Dockerfile -t cloudguard-frontend:ci frontend

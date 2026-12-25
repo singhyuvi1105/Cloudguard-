@@ -1,0 +1,137 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 210 25% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    /* Refined Enterprise Indigo-Blue */
+    --primary: 221 83% 53%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 214 32% 94%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 210 25% 94%;
+    --muted-foreground: 215 16% 42%;
+
+    --accent: 214 32% 93%;
+    --accent-foreground: 222 47% 11%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 152 69% 31%;
+    --success-foreground: 0 0% 100%;
+
+    --warning: 32 95% 44%;
+    --warning-foreground: 0 0% 100%;
+
+    --border: 214 26% 88%;
+    --input: 214 26% 88%;
+    --ring: 221 83% 53%;
+
+    --sidebar-background: 0 0% 100%;
+    --sidebar-foreground: 222 30% 22%;
+    --sidebar-border: 214 26% 90%;
+    --sidebar-accent: 221 83% 96%;
+    --sidebar-accent-foreground: 221 83% 45%;
+
+    --chart-1: 221 83% 53%;
+    --chart-2: 160 84% 39%;
+    --chart-3: 32 95% 48%;
+    --chart-4: 262 83% 58%;
+    --chart-5: 346 77% 50%;
+
+    --radius: 0.625rem;
+  }
+
+  .dark {
+    --background: 222 47% 6%;
+    --foreground: 213 31% 94%;
+
+    --card: 222 42% 9%;
+    --card-foreground: 213 31% 94%;
+
+    --popover: 222 42% 10%;
+    --popover-foreground: 213 31% 94%;
+
+    --primary: 217 91% 60%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 217 33% 15%;
+    --secondary-foreground: 213 31% 94%;
+
+    --muted: 217 33% 14%;
+    --muted-foreground: 215 20% 62%;
+
+    --accent: 217 33% 16%;
+    --accent-foreground: 213 31% 94%;
+
+    --destructive: 0 68% 58%;
+    --destructive-foreground: 210 40% 98%;
+
+    --success: 152 62% 45%;
+    --success-foreground: 222 47% 6%;
+
+    --warning: 38 92% 55%;
+    --warning-foreground: 222 47% 6%;
+
+    --border: 217 30% 17%;
+    --input: 217 30% 17%;
+    --ring: 217 91% 60%;
+
+    --sidebar-background: 222 47% 7.5%;
+    --sidebar-foreground: 213 24% 80%;
+    --sidebar-border: 217 30% 15%;
+    --sidebar-accent: 217 50% 16%;
+    --sidebar-accent-foreground: 217 91% 72%;
+
+    --chart-1: 217 91% 62%;
+    --chart-2: 160 72% 48%;
+    --chart-3: 38 92% 58%;
+    --chart-4: 263 85% 68%;
+    --chart-5: 346 82% 62%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground antialiased;
+    font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+/* Subtle enterprise scrollbars */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply rounded-full bg-border;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-muted-foreground/40;
+}

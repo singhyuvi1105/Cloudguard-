@@ -1,0 +1,31 @@
+name: Backend CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["backend/**", ".github/workflows/backend-ci.yml"]
+  pull_request:
+    paths: ["backend/**"]
+
+jobs:
+  lint-and-test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: backend
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: "pip"
+          cache-dependency-path: backend/pyproject.toml
+      - name: Install dependencies
+        run: pip install -e ".[dev]"
+      - name: Lint with Ruff
+        run: ruff check app tests
+      - name: Run pytest suite
+        run: pytest
+      - name: Verify PostgreSQL offline migration DDL & RLS policies
+        run: |
+          alembic -x db_url=postgresql+psycopg://u:p@localhost/cloudguard upgrade head --sql | grep -c "CREATE POLICY" | grep -q "^20$"

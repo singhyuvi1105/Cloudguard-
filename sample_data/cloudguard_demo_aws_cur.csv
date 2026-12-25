@@ -1,0 +1,11 @@
+usage_date,provider,account_id,service_name,service_category,region,resource_id,usage_type,charge_category,usage_quantity,usage_unit,billed_cost,effective_cost,currency,team,project,environment
+2026-11-01,aws,111122223333,Amazon EC2,compute,us-east-1,i-0abc1234demo0001,BoxUsage:m6i.large,usage,24,Hrs,2.304000,2.304000,USD,Backend,Core API,prod
+2026-11-01,aws,111122223333,Amazon RDS,database,us-east-1,db-core-prod-01,InstanceUsage:db.r6g.large,usage,24,Hrs,6.240000,5.304000,USD,Backend,Core API,prod
+2026-11-01,aws,111122223333,Amazon S3,storage,us-east-1,arn:aws:s3:::cg-demo-lake,TimedStorage-ByteHrs,usage,4500,GB-Mo,103.500000,103.500000,USD,Data/ML,Analytics Lake,prod
+2026-11-01,aws,111122223333,Amazon EBS,storage,us-east-1,vol-0orphan999demo,EBS:VolumeUsage.gp2,usage,500,GB-Mo,50.000000,50.000000,USD,Platform,Legacy Infra,staging
+2026-11-01,azure,sub-demo-001,Azure Virtual Machines,compute,eastus,vm-web-demo-01,D4s_v5,usage,24,Hrs,4.608000,4.608000,USD,Frontend,Web Portal,prod
+2026-11-01,gcp,proj-cg-demo,BigQuery,analytics,us-central1,bq-analytics-01,Analysis,usage,18.5,TB,115.625000,115.625000,USD,Data/ML,BI Reporting,prod
+2026-11-02,aws,111122223333,Amazon EC2,compute,us-east-1,i-0abc1234demo0001,BoxUsage:m6i.large,usage,24,Hrs,2.304000,2.304000,USD,Backend,Core API,prod
+2026-11-02,aws,111122223333,AWS Lambda,compute,us-east-1,fn-ingest-prod,Lambda-GB-Second,usage,420000,GB-Sec,7.000000,7.000000,USD,Platform,Event Bus,prod
+2026-11-02,aws,111122223333,Amazon VPC,network,us-east-1,nat-0demo123456,NatGateway-Bytes,usage,1250,GB,56.250000,56.250000,USD,Platform,Network Core,prod
+2026-11-02,gcp,proj-cg-demo,Google Compute Engine,compute,us-central1,gce-train-01,n2-standard-8,usage,24,Hrs,9.312000,9.312000,USD,Data/ML,Model Training,dev
