@@ -9,7 +9,7 @@ from sqlalchemy import func, select, update
 from sqlalchemy.orm import Session
 
 from app.core.config import get_settings
-from app.core.database import set_tenant_rls_context
+from app.core.database import set_auth_lookup_context, set_tenant_rls_context
 from app.core.exceptions import ConflictError, UnauthorizedError
 from app.core.security import (
     create_access_token,
@@ -172,11 +172,13 @@ def login_user(
     ):
         raise UnauthorizedError("Invalid email or password.")
 
+    set_auth_lookup_context(db, True)
     membership = db.scalar(
         select(OrgMembership)
         .where(OrgMembership.user_id == user.id, OrgMembership.status == "active")
         .order_by(OrgMembership.created_at.asc())
     )
+    set_auth_lookup_context(db, False)
     if membership is None:
         raise UnauthorizedError("No active organization membership found.")
 
@@ -219,13 +221,17 @@ def rotate_refresh_token(
         raise UnauthorizedError("Refresh token missing.")
 
     token_hash = hash_opaque_token(raw_refresh_token)
+    set_auth_lookup_context(db, True)
     existing = db.scalar(select(RefreshToken).where(RefreshToken.token_hash == token_hash))
     if existing is None:
+        set_auth_lookup_context(db, False)
         raise UnauthorizedError("Invalid refresh token.")
 
     now = datetime.now(UTC)
     if existing.revoked_at is not None:
         # Reuse detected: revoke entire token family immediately.
+        set_tenant_rls_context(db, existing.org_id)
+        set_auth_lookup_context(db, False)
         db.execute(
             update(RefreshToken)
             .where(RefreshToken.family_id == existing.family_id, RefreshToken.revoked_at.is_(None))
@@ -235,10 +241,14 @@ def rotate_refresh_token(
         raise UnauthorizedError("Refresh token reuse detected. Please sign in again.")
 
     if _as_utc(existing.expires_at) <= now:
+        set_tenant_rls_context(db, existing.org_id)
+        set_auth_lookup_context(db, False)
         existing.revoked_at = now
         db.commit()
         raise UnauthorizedError("Refresh token expired.")
 
+    set_tenant_rls_context(db, existing.org_id)
+    set_auth_lookup_context(db, False)
     user = db.get(User, existing.user_id)
     org = db.get(Organization, existing.org_id)
     membership = db.scalar(
@@ -253,7 +263,6 @@ def rotate_refresh_token(
         db.commit()
         raise UnauthorizedError("Account or membership is no longer active.")
 
-    set_tenant_rls_context(db, org.id)
     existing.revoked_at = now
     token_resp, new_raw = _issue_tokens(
         db,
@@ -277,9 +286,13 @@ def logout_user(
     if not raw_refresh_token:
         return
     token_hash = hash_opaque_token(raw_refresh_token)
+    set_auth_lookup_context(db, True)
     existing = db.scalar(select(RefreshToken).where(RefreshToken.token_hash == token_hash))
     if existing is None:
+        set_auth_lookup_context(db, False)
         return
+    set_tenant_rls_context(db, existing.org_id)
+    set_auth_lookup_context(db, False)
     now = datetime.now(UTC)
     db.execute(
         update(RefreshToken)

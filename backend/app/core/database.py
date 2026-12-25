@@ -65,6 +65,15 @@ def set_tenant_rls_context(db: Session, org_id: UUID | str) -> None:
         )
 
 
+def set_auth_lookup_context(db: Session, enabled: bool) -> None:
+    """Enable narrow transaction-local RLS lookup policy for login/refresh/logout."""
+    if db.bind is not None and db.bind.dialect.name == "postgresql":
+        db.execute(
+            text("SELECT set_config('app.auth_lookup', :val, true)"),
+            {"val": "on" if enabled else "off"},
+        )
+
+
 def get_db() -> Generator[Session, None, None]:
     db = get_session_factory()()
     try:

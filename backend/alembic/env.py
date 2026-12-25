@@ -23,7 +23,9 @@ def get_url() -> str:
     if override:
         return override
     settings = get_settings()
-    return settings.MIGRATION_DATABASE_URL or settings.DATABASE_URL
+    if settings.MIGRATION_DATABASE_URL and "CHANGE_ME" not in settings.MIGRATION_DATABASE_URL:
+        return settings.MIGRATION_DATABASE_URL
+    return settings.DATABASE_URL
 
 
 def run_migrations_offline() -> None:

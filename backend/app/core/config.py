@@ -35,7 +35,7 @@ class Settings(BaseSettings):
 
     # Database
     DATABASE_URL: str = "postgresql+psycopg://cloudguard_app:CHANGE_ME@localhost:5432/cloudguard"
-    MIGRATION_DATABASE_URL: str = "postgresql+psycopg://postgres:CHANGE_ME@localhost:5432/cloudguard"
+    MIGRATION_DATABASE_URL: str = ""
     DB_POOL_SIZE: int = 10
     DB_MAX_OVERFLOW: int = 20
 
@@ -56,6 +56,16 @@ class Settings(BaseSettings):
     @property
     def cors_origin_list(self) -> list[str]:
         return [o.strip() for o in self.CORS_ORIGINS.split(",") if o.strip()]
+
+    @field_validator("DATABASE_URL", "MIGRATION_DATABASE_URL", mode="before")
+    @classmethod
+    def normalize_postgres_url(cls, v: str) -> str:
+        if isinstance(v, str):
+            if v.startswith("postgres://"):
+                return v.replace("postgres://", "postgresql+psycopg://", 1)
+            if v.startswith("postgresql://"):
+                return v.replace("postgresql://", "postgresql+psycopg://", 1)
+        return v
 
     @field_validator("API_V1_PREFIX")
     @classmethod

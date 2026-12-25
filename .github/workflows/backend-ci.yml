@@ -28,4 +28,4 @@ jobs:
         run: pytest
       - name: Verify PostgreSQL offline migration DDL & RLS policies
         run: |
-          alembic -x db_url=postgresql+psycopg://u:p@localhost/cloudguard upgrade head --sql | grep -c "CREATE POLICY" | grep -q "^20$"
+          alembic -x db_url=postgresql+psycopg://u:p@localhost/cloudguard upgrade head --sql | grep -c "CREATE POLICY" | grep -q "^22$"
