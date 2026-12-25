@@ -32,6 +32,11 @@ backend/storage/
 *.joblib
 *.pdf
 !docs/*.pdf
+*.db
+*.db-journal
+*.sqlite
+*.sqlite3
+.vercel/
 
 # OS / IDE
 .DS_Store
